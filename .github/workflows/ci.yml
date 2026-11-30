@@ -324,12 +324,35 @@ jobs:
           # vitest 5 asks for node ^22.12 || ^24 || >=26.
           node-version: "24"
           cache: npm
-          cache-dependency-path: desktop/package-lock.json
+          # Two npm projects share this job: the desktop front end and the
+          # workbench web front end (src/dexatlas/workbench/web). Both lock
+          # files are cache keys, so an install in either one hits the cache.
+          cache-dependency-path: |
+            desktop/package-lock.json
+            src/dexatlas/workbench/web/package-lock.json
       - name: Install dependencies
         run: npm ci
       - name: Type-check and build the front end
         run: npm run build
       - name: Run the desktop unit tests
+        run: npm run test
+
+      # The workbench web front end (src/dexatlas/workbench/web) is a second
+      # npm project of its own -- its own package.json, lock file and vitest
+      # config -- and until now no CI job ran its tests at all. Its regression
+      # test for the upload screen's failed-state mapping (R-5) existed only
+      # as a local run: a test nobody runs is a document, not a test.
+      #
+      # It lives in this job rather than in its own one because it is the
+      # same kind of gate -- vitest unit tests over a React front end -- and
+      # the job already carries the node 24 toolchain this project's vitest 5
+      # asks for. `defaults.run.working-directory` above is `desktop`, so each
+      # step names its own directory.
+      - name: Install the workbench web dependencies
+        working-directory: src/dexatlas/workbench/web
+        run: npm ci
+      - name: Run the workbench web unit tests
+        working-directory: src/dexatlas/workbench/web
         run: npm run test
 
   # The desktop application's Rust side (desktop/src-tauri) had no CI job at
