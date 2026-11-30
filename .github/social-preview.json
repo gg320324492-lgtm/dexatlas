@@ -11,8 +11,8 @@
     "coverage.total": "8047",
     "license": "Apache-2.0",
     "mcp.tools": "11",
-    "suite.failed": "2",
-    "suite.passed": "1968",
+    "suite.failed": "0",
+    "suite.passed": "1970",
     "tests.fast": "1823",
     "tests.slow": "149",
     "tests.total": "1972",
@@ -37,8 +37,8 @@
   },
   "suite": {
     "deselected": "",
-    "failed": "2",
-    "passed": "1968",
+    "failed": "0",
+    "passed": "1970",
     "skipped": "2",
     "xfailed": "0",
     "xpassed": "0"

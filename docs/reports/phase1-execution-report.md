@@ -904,7 +904,7 @@ uv run python scripts/refresh-report-figures.py
 uv run pytest          # 收集 <!--fig:tests.total-->1972<!--/fig--> 个：<!--fig:tests.fast-->1823<!--/fig--> 快 + <!--fig:tests.slow-->149<!--/fig--> 集成
 uv run pytest --cov=dexatlas --cov-report=term
                       # 一方代码覆盖率 <!--fig:coverage.pct-->93.4%<!--/fig-->（<!--fig:coverage.covered-->7513<!--/fig-->/<!--fig:coverage.total-->8047<!--/fig--> 行）
-                      # 完整环境下的结果：<!--fig:suite.passed-->1968<!--/fig--> passed + <!--fig:suite.xfailed-->0<!--/fig--> xfailed，<!--fig:suite.skipped-->2<!--/fig--> skipped
+                      # 完整环境下的结果：<!--fig:suite.passed-->1970<!--/fig--> passed + <!--fig:suite.xfailed-->0<!--/fig--> xfailed，<!--fig:suite.skipped-->2<!--/fig--> skipped
 ```
 
 各历史版本（这些数字描述的是**那些 tag 当时的套件规模**，由脚本对每个 tag
@@ -1032,7 +1032,7 @@ Python 文件、`tests/` 下的全部 Python 文件、`pyproject.toml`、
   "code": {
     "api_endpoints": 24,
     "cli_commands": 15,
-    "documents": 167,
+    "documents": 168,
     "sample_apks": 5
   },
   "coverage": {
@@ -1127,8 +1127,8 @@ Python 文件、`tests/` 下的全部 Python 文件、`pyproject.toml`、
   "schema": 4,
   "source_fingerprint": "sha256:83d7c438810cc38c3ff21d8cdfdd9776b7987232707e960192e6448b57783ed3",
   "suite": {
-    "failed": 2,
-    "passed": 1968,
+    "failed": 0,
+    "passed": 1970,
     "skipped": 2,
     "skipped_tests": [
       "tests.test_backend_timeout::test_a_posix_launcher_that_spawns_work_is_stopped_with_its_work",
