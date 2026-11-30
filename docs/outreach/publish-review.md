@@ -18,8 +18,8 @@
 
 | 要核对的量 | 取值 | 来源（仓库内可复核） |
 |---|---|---|
-| 测试总数 | <!--fig:tests.total.grouped-->1,964<!--/fig-->（<!--fig:tests.fast.grouped-->1,815<!--/fig--> 快 + <!--fig:tests.slow.grouped-->149<!--/fig--> 集成） | `docs/reports/phase1-execution-report.md` 的 `tests.total` / `tests.fast` / `tests.slow` 三个标记 |
-| 一方代码覆盖率 | <!--fig:coverage.pct-->93.3%<!--/fig-->（<!--fig:coverage.covered.grouped-->7,510<!--/fig--> / <!--fig:coverage.total.grouped-->8,047<!--/fig--> 行） | 同上的 `coverage.pct` / `coverage.covered` / `coverage.total` 三个标记；`docs/status.md` 同值 |
+| 测试总数 | <!--fig:tests.total.grouped-->1,968<!--/fig-->（<!--fig:tests.fast.grouped-->1,819<!--/fig--> 快 + <!--fig:tests.slow.grouped-->149<!--/fig--> 集成） | `docs/reports/phase1-execution-report.md` 的 `tests.total` / `tests.fast` / `tests.slow` 三个标记 |
+| 一方代码覆盖率 | <!--fig:coverage.pct-->93.4%<!--/fig-->（<!--fig:coverage.covered.grouped-->7,513<!--/fig--> / <!--fig:coverage.total.grouped-->8,047<!--/fig--> 行） | 同上的 `coverage.pct` / `coverage.covered` / `coverage.total` 三个标记；`docs/status.md` 同值 |
 | MCP 只读工具数 | 11 | `src/dexatlas/mcp/server.py` 实际注册的 `@server.list_tools()`；`README.md` 与 `docs/architecture/workbench.md` 均写 “eleven” |
 | case study 数 | 3 | `docs/case-studies/README.md`：「Three complete walkthroughs」，三篇正文标题即 *Case study 1/2/3* |
 | M6 层级 2 实测 | 49/60 = 81.7%（逐轮 15/16/18），未达验收线 | `docs/benchmarks/m6-level2-retest4.md` |
