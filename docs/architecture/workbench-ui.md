@@ -92,7 +92,6 @@ M13 按「先基座后页面」实现；每个组件只做一件事，数据一�
 | `StatCard` | 计数卡（数值 + 标签），数字用等宽字体 | `value`, `label` |
 | `StatusBadge` | 状态徽章（completed/running/failed/pending/partial…） | `kind`, `label` |
 | `Button` | 主/次按钮，禁用态明确 | `variant`, `disabled`, `onClick` |
-| `Tabs` | 页内切换 | `tabs`, `active`, `onChange` |
 | `DataTable` | 表格（项目、runs、符号、benchmark），列可配 | `columns`, `rows` |
 | `EvidenceRow` | 证据条目行（kind/level/摘要 + 查看入口） | `evidence`, `onOpen` |
 | `SourcePreview` | 源码片段（行号对齐、长行换行不截断） | `sourceView` |

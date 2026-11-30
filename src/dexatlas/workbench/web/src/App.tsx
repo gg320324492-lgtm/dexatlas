@@ -52,6 +52,7 @@ import {
   type SymbolList,
   type SymbolView,
 } from "./api";
+import { terminalPhase } from "./uploadStatus";
 
 // The screens this workbench serves: the workspace's project list, one
 // project's status, its symbols/source/evidence, and the calls into and out
@@ -225,14 +226,13 @@ function UploadPanel({ onReady }: { onReady: (projectId: string) => void }): JSX
       stops += 1;
       getProjectStatus(phase.projectId)
         .then((status) => {
-          if (status.project.status === "completed" || status.project.status === "failed") {
+          // A finished analysis ends in "done"; a failed one ends in
+          // "failed" with the back end's own reason. Either way the poll
+          // stops; running and pending keep it going.
+          const next = terminalPhase(status, phase.name);
+          if (next) {
             window.clearInterval(timer);
-            setPhase({
-              kind: "done",
-              name: phase.name,
-              projectId: phase.projectId,
-              alreadyAnalysed: false,
-            });
+            setPhase(next);
           }
         })
         .catch(() => {

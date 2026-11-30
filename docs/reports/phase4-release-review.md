@@ -101,8 +101,8 @@
 - **R-2（信息，按设计）**：`check-release-numbers.py` 对 `docs/reports/v1.0.0-github-release-body.md` 报 `missing document`——该可选文件不存在，脚本 stderr 提示后继续，已有 releases/v1.0.0.md 与 GitHub 已发布正文兜底；非缺陷。
 - **R-3（流程注意）**：`check-release-numbers.py --strict` 在发布说明就绪后才应作为发布门；当前普通模式已 PASS，strict 亦 PASS，但若后续新增 release body 文件需重跑。
 - **R-4（信息，证据补强）**：本次完整 pytest 实测 1807 passed / 1 skipped（545.05s），与执行报告 `<!--fig:suite.passed-->1807`、`<!--fig:suite.skipped-->1` 标记一致（见 `docs/reports/phase1-execution-report.md:901`），实测闭环了报告数字与当前树的一致性。
-- **R-5（低危，既有行为，建议后续修）**：Workbench 上传屏的轮询把项目 `failed` 终态并入成功分支——`status.project.status === "completed" || status.project.status === "failed"` 都进入 `done`，绿 ✓ 显示「analysis finished: <name>」并提供「open the project」入口（`src/dexatlas/workbench/web/src/App.tsx:228`、`src/dexatlas/workbench/web/src/App.tsx:314`）。该行为由 `903195c`（2026-11-14，已含于 v1.0.0）引入，**不是 Phase 4 改动**；失败项目在跳转后的项目页有红 ✕ 徽章与 completeness errors 明示，故误导仅限上传屏的瞬时文案。建议后续把 `failed` 分支改走 `UploadPhase["failed"]`；不阻断本次发布。
-- **R-6（低危备忘）**：`Tabs` 组件（`src/dexatlas/workbench/web/src/components.tsx:277`）缺 `aria-controls`/关联 tabpanel/roving tabIndex；当前未被任何页面使用，属潜伏项，采用前应补全 tab 模式。
+- **R-5（低危，既有行为，建议后续修）→ Phase 5 已修（2026-11-30）**：Workbench 上传屏的轮询把项目 `failed` 终态并入成功分支——`status.project.status === "completed" || status.project.status === "failed"` 都进入 `done`，绿 ✓ 显示「analysis finished: <name>」并提供「open the project」入口（修前位置 `src/dexatlas/workbench/web/src/App.tsx:228`、`src/dexatlas/workbench/web/src/App.tsx:314`）。该行为由 `903195c`（2026-11-14，已含于 v1.0.0）引入，**不是 Phase 4 改动**；失败项目在跳转后的项目页有红 ✕ 徽章与 completeness errors 明示，故误导仅限上传屏的瞬时文案。**处置（Phase 5 收尾）**：终态判定提出为纯函数 `src/dexatlas/workbench/web/src/uploadStatus.ts` 的 `terminalPhase`——`completed` 进 `done`，`failed` 进 `failed` 且 message 取 `completeness.errors`（后端逐工具记录的真实失败原因，空时仍报 failed 不说 finished），`App.tsx` 轮询效果只调用它；回归测试 `src/dexatlas/workbench/web/src/uploadStatus.test.ts`（vitest，node 环境）5 例，把 `failed` 改回并入 `done` 即 3 例变红。不阻断本次发布。
+- **R-6（低危备忘）→ Phase 5 已处置（2026-11-30）**：`Tabs` 组件（原 `src/dexatlas/workbench/web/src/components.tsx`）缺 `aria-controls`/关联 tabpanel/roving tabIndex；全仓零调用方（`<Tabs` 零命中），属潜伏死代码。**处置**：连同 `.wb-tabs`/`.wb-tab`/`.wb-tab-active` 三节 CSS 一并删除，a11y 缺项随组件消失，无需补全 tab 模式（本仓另一套桌面应用 `desktop/` 的 `Tabs` 不受影响，未触碰）。
 
 ## 6. 可发布建议
 
@@ -112,6 +112,6 @@
 2. Phase 4 全部源码改动（M11–M15）逐 diff 评审 + 前端独立子评审复核，无正确性缺陷、无公共契约变化、回归测试满足「旧实现变红」纪律。
 3. 发布数字（测试数/覆盖率）在执行报告、README 双语、status.md、portfolio.md、social-preview 卡之间完全一致，且全部由脚本生成，本次实测闭环。
 4. walkthrough 4 项低危发现均不阻断：F1 随分支合入解决，F2/F3 评审期内他窗已落实，F4 为环境体验点。
-5. 新登记的 R-5（上传屏 failed 文案，既有行为）与 R-6（Tabs 潜伏 a11y）均为低危、非阻断，建议随下一轮前端维护处理。
+5. 新登记的 R-5（上传屏 failed 文案，既有行为）与 R-6（Tabs 潜伏 a11y）均为低危、非阻断，建议随下一轮前端维护处理。（2026-11-30 追记：两件均已在 Phase 5 收尾处置，见 §5 两条目的处置注记。）
 
 **发布前置（非本次执行）：** 按 [phase4-release-plan.md](phase4-release-plan.md) §5 完成工作分支合入 `main`；CI 由用户发话后运行。
