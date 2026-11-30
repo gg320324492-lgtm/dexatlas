@@ -732,9 +732,9 @@ table.sites td.num {
 }
 
 /* Focus: every interactive element shares the focus-ring tokens — links,
-   inputs, selects, buttons and tabs alike — so keyboard focus is equally
-   visible on the dark background everywhere (M13's four classes included:
-   .wb-button/.wb-tab/.link-button/.topnav a are all a/button elements). */
+   inputs, selects and buttons alike — so keyboard focus is equally visible on
+   the dark background everywhere (M13's classes included:
+   .wb-button/.link-button/.topnav a are all a/button elements). */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -756,24 +756,6 @@ textarea:focus-visible,
   color: var(--muted);
   cursor: default;
   border-color: var(--line);
-}
-
-/* In-page tabs. */
-.wb-tabs {
-  display: flex;
-  gap: var(--space-0-4);
-  margin: var(--space-0-5) 0;
-  flex-wrap: wrap;
-}
-
-.wb-tab {
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  border-bottom-color: transparent;
-}
-
-.wb-tab-active {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
 }
 
 /* Skeleton rows: a quiet shimmer where content is arriving. The animation is

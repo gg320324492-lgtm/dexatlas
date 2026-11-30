@@ -267,40 +267,6 @@ export function Button({
   );
 }
 
-export interface Tab {
-  id: string;
-  label: string;
-}
-
-/** In-page tabs. The active tab is `aria-selected`; the buttons are the
- * keyboard interface, so tab and arrow keys need no extra handling. */
-export function Tabs({
-  tabs,
-  active,
-  onChange,
-}: {
-  tabs: Tab[];
-  active: string;
-  onChange: (id: string) => void;
-}): JSX.Element {
-  return (
-    <div className="wb-tabs" role="tablist">
-      {tabs.map((tab) => (
-        <button
-          key={tab.id}
-          type="button"
-          role="tab"
-          aria-selected={tab.id === active}
-          className={`wb-tab ${tab.id === active ? "wb-tab-active" : ""}`.trim()}
-          onClick={() => onChange(tab.id)}
-        >
-          {tab.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 // -- the loading states -----------------------------------------------------
 
 /** A loading placeholder: shimmering bars in place of the content that is
