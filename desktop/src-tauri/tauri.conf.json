@@ -37,6 +37,7 @@
       "icons/icon.ico"
     ],
     "windows": {
+      "allowDowngrades": false,
       "wix": {
         "template": "wix/main.wxs",
         "upgradeCode": "1c8c5729-38fc-513a-8777-cb10ab067608"

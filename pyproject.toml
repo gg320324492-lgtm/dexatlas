@@ -229,6 +229,10 @@ ignore = ["E501"]
 # (the leftover workspace, the non-empty install directory), so their
 # assertion messages carry fullwidth punctuation; same reason as above.
 "tests/test_nsis_uninstall_cleanup.py" = ["RUF001", "RUF002"]
+# The MSI downgrade-refusal regression tests name the measured facts in
+# Chinese (the exit code, the message the installer refuses with), so their
+# assertion messages carry fullwidth punctuation; same reason as above.
+"tests/test_msi_downgrade_refusal.py" = ["RUF001", "RUF002"]
 
 [tool.mypy]
 python_version = "3.12"

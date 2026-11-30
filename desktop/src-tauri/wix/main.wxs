@@ -27,6 +27,15 @@
      `msiexec /fa` 仍然修不回）。留下它是因为上游那个组件是 per-user 的
      （KeyPath 在 HKCU），却把快捷方式写进 per-machine 的安装目录；
      并进以 exe 为 KeyPath 的组件之后，组件的状态与快捷方式的去留不再脱节。
+
+  这个文件本身与上游逐字相同（三处改动都在它处：第 1 处在下面的
+  InstallExecuteSequence，第 2 处是删掉 ARPNOREPAIR 这个 Property，
+  第 3 处是下面的 Path 组件）。开关 allow_downgrades 不由这里控制——
+  它由 tauri.conf.json 的 bundle.windows.allowDowngrades 决定，
+  本仓库设为 false，于是渲染的是下面 else 那一半（拒绝降级）。
+  改这里之前先确认要改的是模板还是配置：降级行为属于配置，
+  见 docs/desktop-packaging.md §2.5 与 tests/test_msi_downgrade_refusal.py。
+  注意：这个注释里不能写字面的双花括号，handlebars 会把它当成模板指令。
 -->
 <?if $(sys.BUILDARCH)="x86"?>
     <?define Win64 = "no" ?>

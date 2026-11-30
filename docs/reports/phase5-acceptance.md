@@ -309,8 +309,19 @@ W2 合入 `9614cb0` 后做过一次只读端到端复测，逐条判据的结论
 > `msiexec /i … /qn` 退出码 **0**、**没有任何报错**，ARP 与 exe 都回到 1.2.0，应用
 > 「关于」页显示 `v1.2.0`。原因是 Tauri 的 `bundle.windows.allowDowngrades` **默认为
 > true**、项目没有关它，生成的 WiX 因此是 `AllowDowngrades="yes"`，MSI 里也没有
-> `LaunchCondition`。**这不是新增的验收项**；要不要设置为 false 以拒绝降级，留给
-> 作者决定。证据见[真机补测报告](phase5-machine-verification.md) §5.9.4。
+> `LaunchCondition`。证据见[真机补测报告](phase5-machine-verification.md) §5.9.4。
+>
+> **2026-11-30 关闭（作者拍板：拒绝降级）：** `desktop/src-tauri/tauri.conf.json` 的
+> `bundle.windows` 段显式写了 `"allowDowngrades": false`，打包器于是渲染模板的
+> `{{else}}` 那一半——`<MajorUpgrade … DowngradeErrorMessage="!(loc.DowngradeErrorMessage)"
+> AllowSameVersionUpgrades="yes" />`。**构建产物层面已复验**：重新打包后
+> `desktop/src-tauri/target/release/wix/x64/main.wxs:79` 的 `MajorUpgrade` 不再带
+> `AllowDowngrades` 属性、改带 `DowngradeErrorMessage`，`locale.wxl` 里那句文案
+> （`A newer version of DexAtlas Studio is already installed.`）由 tauri-bundler
+> 自带的 `default-locale-strings.xml` 提供。回归测试
+> `tests/test_msi_downgrade_refusal.py` 4 例，覆盖配置 → 模板 → 生成物三层，
+> 去掉配置即红（见下）。**真机复验（装 1.2.1 再装 1.2.0 看退出码与 ARP）尚未跑**——
+> 本轮只到构建产物层面；那条路径怎么跑写在[桌面打包文档](../desktop-packaging.md) §3.4。
 
 **已关闭、留在这里供查的**：NSIS 卸载残留安装目录（2026-11-28，两层修复）；非 MSIX 容器下的启动（2026-11-27）；MCP 面是否暴露
 阶段工具（取舍已记在[公共契约文档](../architecture/public-contracts.md)，作者
