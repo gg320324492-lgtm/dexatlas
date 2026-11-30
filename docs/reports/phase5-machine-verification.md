@@ -1187,6 +1187,20 @@ msiexec /i "…\DexAtlas Studio_1.2.0_x64_en-US.msi" /qn /norestart /l*v downgra
 > 交互式安装器只允许用户先卸载新版再装旧版」。**当前开关是默认的 true，所以 MSI 这一侧
 > 没有这层保护。**
 
+> **2026-11-30 补记（作者拍板：拒绝降级，本节的历史测量不变）：** 作者定下拒绝降级。
+> `desktop/src-tauri/tauri.conf.json` 的 `bundle.windows` 段现在显式写着
+> `"allowDowngrades": false`，于是打包器渲染本节上面说的 `{{else}}` 那一半——
+> `<MajorUpgrade … DowngradeErrorMessage="!(loc.DowngradeErrorMessage)"
+> AllowSameVersionUpgrades="yes" />`。**已复验到构建产物层面**：重新打包后
+> `desktop/src-tauri/target/release/wix/x64/main.wxs:79` 的 `MajorUpgrade` 不再带
+> `AllowDowngrades` 属性、改带 `DowngradeErrorMessage`；`locale.wxl` 里那句文案由
+> tauri-bundler 自带的 `default-locale-strings.xml` 提供（本仓库的模板只引用它）。
+> 回归测试 `tests/test_msi_downgrade_refusal.py` 4 例，覆盖配置 → 模板 → 生成物三层，
+> 配置取走即红。**真机复验（1.2.1 已装再装 1.2.0，看退出码与 ARP）尚未跑**——
+> 本轮只到构建产物层面；那条路径怎么跑写在[桌面打包文档](../desktop-packaging.md) §3.4。
+> 上面 2026-11-28 的实测记录**保持原样**：它是「开关默认 true」这个事实的证据，
+> 也是这次改动要消除的那个行为的对照。
+
 #### 5.9.5 机器状态（本轮结束时）
 
 **已恢复**，逐项核对：

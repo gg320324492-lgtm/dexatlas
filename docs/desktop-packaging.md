@@ -1,15 +1,16 @@
-# 桌面应用的打包：版本号与修复路径
+# 桌面应用的打包：版本号、修复路径与降级
 
-**最后更新：** 2026-11-27 · **对应版本：** v1.2.0
+**最后更新：** 2026-11-30 · **对应版本：** v1.2.0
 
-这份文档回答三个问题：
+这份文档回答四个问题：
 
 1. **版本号**——安装包、exe、设置页上的数字各是谁的版本；
 2. **修复路径**——装好的东西坏了（快捷方式被删了、文件坏了）怎么修得回来；
-3. **怎么自己验**——上面两条怎么复验。
+3. **降级**——装了新版之后再双击旧版安装包，会发生什么；
+4. **怎么自己验**——上面三条怎么复验。
 
 打包用的 WiX 模板是本仓库自己的分支（`desktop/src-tauri/wix/main.wxs`），
-不是 tauri-bundler 的原版。分支的原因与改动见 §2.3。
+不是 tauri-bundler 的原版。分支的原因与改动见 §2.4。
 
 ---
 
@@ -137,6 +138,50 @@ per-user 的快捷方式），而 `s` 标志重建的是 `Shortcut` 表里的全
 **升级 tauri 时**：先看 tauri-bundler 的模板有没有变，有变就把上游的改动合进来，
 再跑 §3 的验证。合的时候不要把本分支的三处改动改回去。
 
+### 2.5 降级：旧版安装包会被拒绝（作者 2026-11-30 拍板）
+
+**结论：装了新版之后再装旧版，安装包会拒绝，并给出理由。**
+
+在这之前不是这样。2026-11-28 的真机补测（记录在
+[真机补测报告](reports/phase5-machine-verification.md) §5.9.4）里，
+1.2.1 已安装的机器上再装 1.2.0：
+
+| | 实测结果 |
+|---|---|
+| `msiexec /i … /qn` 退出码 | **0**，日志 `Installation completed successfully`，没有任何错误或警告 |
+| 程序和功能（ARP） | 回到 1.2.0 的产品码，`DisplayVersion` 变回 1.2.0 |
+| 安装目录里的 exe | 退回 1.2.0 |
+| 应用「关于」页 | 显示 `v1.2.0` |
+
+**原因在 Tauri 的默认值，不在本仓库的代码。** `bundle.windows.allowDowngrades`
+默认为 **true**（`tauri-utils-2.10.4/src/config.rs` 的 `allow_downgrades` 字段，
+`#[serde(default = "default_true")]`，且 `WindowsConfig::default` 写的是 `true`）。
+项目此前没有设置它，于是打包器渲染了模板里 `{{#if allow_downgrades}}` 的那一半——
+`<MajorUpgrade … AllowDowngrades="yes" />`——MSI 里既没有降级拦截，也没有那句报错文案。
+
+**现在怎么改的：** `desktop/src-tauri/tauri.conf.json` 的 `bundle.windows` 段显式写了
+`"allowDowngrades": false`。打包器于是渲染模板的 `{{else}}` 那一半：
+
+```xml
+<MajorUpgrade Schedule="afterInstallInitialize"
+              DowngradeErrorMessage="!(loc.DowngradeErrorMessage)"
+              AllowSameVersionUpgrades="yes" />
+```
+
+三个要点：
+
+- **旧版装不上，新版照常。** `MajorUpgrade` 的其余行为没动：版本号递增的升级路径
+  仍是 §7.3 第 4 项验过的那一条（1.2.0 → 1.2.1 静默安装退出 0）。
+- **同版本重装仍然允许**（`AllowSameVersionUpgrades="yes"`）。修复路径靠它：
+  `msiexec /fa` 与重新安装同版本都得能跑（§2.3）。
+- **那句文案不是本仓库写的。** `DowngradeErrorMessage` 由 tauri-bundler 自带的
+  `default-locale-strings.xml` 提供，构建时写进 `locale.wxl`。本仓库的模板只是引用它，
+  所以升级 tauri 时不用另外准备翻译。
+
+**NSIS 侧同时生效，但表现不同**（引自 Tauri 同一开关的字段注释，本轮没有复测 NSIS）：
+同一个 `false` 下，NSIS 在静默 / passive / update 模式下不装旧版，
+交互式安装器则让用户先卸载新版再装旧版。
+
 ---
 
 ## 3. 怎么自己验
@@ -222,3 +267,61 @@ $view = $db.GetType().InvokeMember("OpenView","InvokeMethod",$null,$db,@('SELECT
 - `Shortcut` 表里 `UninstallShortcut` 那一行的 `Component_` 是 `Path`；
 - `Component` 表里 `Path` 的 `KeyPath` 是 `Path`（文件），不再是注册表值；
 - `Property` 表里**没有** `ARPNOREPAIR`，`ProductVersion` 是发版号。
+
+### 3.4 验降级被拒绝
+
+分两层，一层是仓库里随时可跑的，一层是打包产物上的。
+
+**第一层（不打包，随时可跑）：**
+
+```bash
+uv run --no-sync python -m pytest tests/test_msi_downgrade_refusal.py -q
+```
+
+它断言三件事，缺一件就红：
+
+| 断言 | 为什么它能说明问题 |
+|---|---|
+| `tauri.conf.json` 的 `bundle.windows.allowDowngrades` 存在且为 `false` | Tauri 的默认值是 `true`，**不写等于允许降级**——这正是 2026-11-28 实测到的那个行为 |
+| 模板 `wix/main.wxs` 的 `{{else}}` 分支带 `DowngradeErrorMessage` 与 `AllowSameVersionUpgrades` | 关掉开关后渲染的就是这一半；丢了它 MSI 会没有任何降级规则 |
+| 生成的 `target/release/wix/x64/main.wxs` 里 `MajorUpgrade` **没有** `AllowDowngrades` 属性 | 这一层抓的是「配置改了但产物是旧的」——模板没重新渲染、`target/` 是改动之前的 |
+
+第三条在没有构建产物的机器上会 **skip**（不是 pass）：新克隆的仓库没有 `target/`。
+要在那种机器上跑，先 `npm run tauri build`，或用 `DEXATLAS_WIX_MAIN_WXS` 指向一份生成物：
+
+```bash
+DEXATLAS_WIX_MAIN_WXS="path\to\main.wxs" uv run --no-sync python -m pytest tests/test_msi_downgrade_refusal.py -q
+```
+
+**中间层（不用真机，但要一份新打的 MSI）：** 用 §3.1 的命令打出 MSI 之后，
+用 §3.3 那套 COM 接口读两张表——`Upgrade` 与 `LaunchCondition`。2026-11-30 在
+本机打出的 `DexAtlas Studio_1.2.0_x64_en-US.msi` 上读到：
+
+```
+Upgrade table:
+  {1C8C5729-38FC-513A-8777-CB10AB067608} | 1.2.0 |  | 513     ← 允许升级到更高版本
+  {1C8C5729-38FC-513A-8777-CB10AB067608} | 1.2.0 | 513 | 2       ← 允许同版本重装
+LaunchCondition table:
+  Condition: NOT WIX_DOWNGRADE_DETECTED
+  Description: A newer version of DexAtlas Studio is already installed.
+```
+
+**这张 `LaunchCondition` 表就是这次改动的产物。** 2026-11-28 实测的旧包里
+**没有**这一张表（§5.9.4 记的正是这件事），于是降级畅通无阻；现在
+`WIX_DOWNGRADE_DETECTED` 被 `MajorUpgrade` 置位时，`LaunchCondition` 在安装
+**开始前**就把安装终止掉，并给出上面那句描述。`Upgrade` 表两行分别对应
+`AllowSameVersionUpgrades`（重装/修复）与版本递增升级——两条升级路径都没被这次
+改动碰掉。
+
+**第二层（真机，需要两个版本两个包）：** 用同一棵临时树先后打出 1.2.0 与 1.2.1
+两个 MSI（只差版本号），在已提升的会话里：
+
+```powershell
+msiexec /i "…\DexAtlas Studio_1.2.1_x64_en-US.msi" /qn /norestart
+msiexec /i "…\DexAtlas Studio_1.2.0_x64_en-US.msi" /qn /norestart /l*v downgrade.log
+```
+
+应当看到：**退出码非 0**（`1603` 或 `1638`），`downgrade.log` 里有
+`DowngradeErrorMessage` 那句 `A newer version of DexAtlas Studio is already installed.`，
+ARP 里仍是 1.2.1，exe 的 `ProductVersion` 仍是 1.2.1。
+（这与 2026-11-28 实测的「退出码 0、静默退回旧版」正好相反——那一轮就是这条的对照实验。）
