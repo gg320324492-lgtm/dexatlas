@@ -1196,8 +1196,9 @@ msiexec /i "…\DexAtlas Studio_1.2.0_x64_en-US.msi" /qn /norestart /l*v downgra
 > `AllowDowngrades` 属性、改带 `DowngradeErrorMessage`；`locale.wxl` 里那句文案由
 > tauri-bundler 自带的 `default-locale-strings.xml` 提供（本仓库的模板只引用它）。
 > 回归测试 `tests/test_msi_downgrade_refusal.py` 4 例，覆盖配置 → 模板 → 生成物三层，
-> 配置取走即红。**真机复验（1.2.1 已装再装 1.2.0，看退出码与 ARP）尚未跑**——
-> 本轮只到构建产物层面；那条路径怎么跑写在[桌面打包文档](../desktop-packaging.md) §3.4。
+> 配置取走即红。**真机复验已于 2026-11-30 第六轮跑完**（§5.10）：装 1.2.1 再装
+> 1.2.0，退出码 **1603**、日志带 `A newer version of DexAtlas Studio is already
+> installed.`、ARP 与 exe 都仍是 1.2.1——降级被拒绝，与本节的静默降级正好相反。
 > 上面 2026-11-28 的实测记录**保持原样**：它是「开关默认 true」这个事实的证据，
 > 也是这次改动要消除的那个行为的对照。
 
@@ -1233,6 +1234,117 @@ msiexec /i "…\DexAtlas Studio_1.2.0_x64_en-US.msi" /qn /norestart /l*v downgra
   没有做「第二个实例该不该被拦住 / 该提示什么」的产品判断。
 - **签名**：MSI 与 exe 仍未签名（与 §4 第 4 条一致）。
 - **第三方 APK**：仍然只用一方样例 `examples/demo-app/demo.apk`。
+
+### 5.10 拒绝降级的真机复验（1.2.1 已装再装 1.2.0，2026-11-30 第六轮）
+
+> **这一轮补的是 §5.9.4 留下的那条尾巴**：2026-11-28 的降级实测发生在
+> `allowDowngrades` 默认 `true` 的配置下，结果是**静默降级成功**（§5.9.4，保持原样）。
+> 之后产品改成了显式 `allowDowngrades: false`（构建产物层面已验：`main.wxs:79`
+> 不再带 `AllowDowngrades`、改带 `DowngradeErrorMessage`，三层门全绿），
+> **真机复验当时还没跑**。本轮把它跑完。**只做验证与记录，不改产品代码、
+> 不改仓库里的版本号文件、不加测试、不提交。全程没有重启。**
+
+#### 5.10.0 被测对象与这一轮的做法
+
+| | |
+|---|---|
+| 仓库基线 | worktree `reverent-ellis-a702c6`，HEAD `a2a8577`（已含 `allowDowngrades: false`，见 `desktop/src-tauri/tauri.conf.json:40`） |
+| 临时树 | **另建**一棵 detached worktree：`.scratch/msi-verify/bumptree`，起点也是 `a2a8577`；**版本号只在这棵树里改**，用完即删，仓库里的文件一个没动（做法同 §5.9.0） |
+| 版本号同步 | `src/dexatlas/__init__.py` 的 `__version__` 从 `"1.2.0"` 改成 `"1.2.1"`，再跑项目自己的 `scripts/sync-desktop-version.py`；`git diff --stat` 正好 **5 个文件各 1 行**（同 §5.9.0 列出的五个文件） |
+| 1.2.0 的 MSI | 抬版本号**之前**构建：`npm run tauri -- build --bundles msi`；产物 5,443,584 B，sha256 `bac923ea…` |
+| 1.2.1 的 MSI | 抬完版本号后在同一棵树重建（增量）；产物 5,443,584 B，sha256 `5efbe0d0…` |
+| 驱动进程 | `msiexec` 在**已提升**会话里跑（`ConsentPromptBehaviorAdmin=0`，静默提升，与 §5.9.0 同一前提） |
+| 机器形态 | 本轮开始时**没有任何 DexAtlas 产品安装**（ARP 无条目、`C:\Program Files\DexAtlas Studio` 不存在）——与 §5.9.0 的起点相同 |
+
+**两个包都由同一棵树构建，只差版本号**——与 §5.9.0 的做法一致。
+
+**1.2.1 包的 `Property` / `Upgrade` / `LaunchCondition` 表（Windows Installer COM 直接读）：**
+
+| | |
+|---|---|
+| `ProductVersion` | **1.2.1**（`ProductCode` `{B1C8BB84-5029-4D8F-9333-387B11632757}`，`UpgradeCode` 与 1.2.0 包**同一个** `{1C8C5729-38FC-513A-8777-CB10AB067608}`，`ALLUSERS` 1、`REINSTALLMODE` `amus`） |
+| `Upgrade` 表 | 两行：递增升级（`VersionMin='1.2.1'`、`Attributes=513`、`WIX_UPGRADE_DETECTED`）与降级检测（`Attributes=2`、`WIX_DOWNGRADE_DETECTED`） |
+| `LaunchCondition` 表 | **`NOT WIX_DOWNGRADE_DETECTED` \| `A newer version of DexAtlas Studio is already installed.`**——2026-11-28 实测的旧包正是缺这张表（§5.9.4 的静默降级就是因为没有这条 LaunchCondition） |
+
+#### 5.10.1 干净安装 1.2.1：退出码 0
+
+```
+msiexec /i "…\DexAtlas Studio_1.2.1_x64_en-US.msi" /qn /norestart /l*v install-1.2.1.log
+```
+
+| | 装完的样子 |
+|---|---|
+| 退出码 | **0** |
+| ARP 条目（HKLM） | `{B1C8BB84-5029-4D8F-9333-387B11632757}`：`DisplayName DexAtlas Studio`、`DisplayVersion` **1.2.1** |
+| 安装目录 | `C:\Program Files\DexAtlas Studio\dexatlas-desktop.exe`，`FileVersion`/`ProductVersion` **1.2.1** |
+| 提权 / 重启 | 静默提升的已提升会话；**未触发重启** |
+
+#### 5.10.2 降级尝试：退出码 1603，安装被拒
+
+```
+msiexec /i "…\DexAtlas Studio_1.2.0_x64_en-US.msi" /qn /norestart /l*v downgrade-1.2.0.log
+```
+
+| | 结果 |
+|---|---|
+| 退出码 | **1603**（非 0，与 §3.4 预期一致；不是 1638——`WIX_DOWNGRADE_DETECTED` 命中 LaunchCondition 走的是 fatal-error 路径） |
+| 日志关键行 | `PROPERTY CHANGE: Adding WIX_DOWNGRADE_DETECTED property. Its value is '{B1C8BB84-…}'` → `Product: DexAtlas Studio -- A newer version of DexAtlas Studio is already installed.` → `MainEngineThread is returning 1603` |
+| ARP | **仍是 1.2.1**（`{B1C8BB84-…}`，`DisplayVersion 1.2.1`）——产品码没换，条目没变成 1.2.0 |
+| 安装目录的 exe | `FileVersion`/`ProductVersion` **仍是 1.2.1**，sha256 `FB55C938…`——文件没被旧包覆盖 |
+
+**与 §5.9.4 的对照（同机、同两个版本号、同一条命令）：**
+
+| | §5.9.4（`allowDowngrades` 默认 true，2026-11-28） | 本轮（显式 false，2026-11-30） |
+|---|---|---|
+| 退出码 | 0 | **1603** |
+| 日志 | `Installation completed successfully`，无任何错误 | `A newer version of DexAtlas Studio is already installed.`，`returning 1603` |
+| ARP | 条目变成 1.2.0 的产品码 | **仍是 1.2.1** |
+| exe | 被换回 1.2.0 | **没被动过** |
+
+**这就是 §3.4 第二层要的那道证据**：降级不再静默成功。
+
+![降级被拒后的 ARP 与安装 exe 状态](../assets/phase5/machine-13-01-arp-shows-1.2.1.png)
+
+（截图由脚本查询 ARP 卸载键与 exe 版本资源后截取；纯文本证据同 §5.10.2 表格，
+命令与退出码见 `.scratch/msi-verify/verify-downgrade-result.txt`，不入库。）
+
+#### 5.10.3 仓库里可跑的那一层（§3.4 第一层）
+
+```
+uv run --no-sync python -m pytest tests/test_msi_downgrade_refusal.py -q
+```
+
+本 worktree 上 **2 passed, 2 skipped**（生成物层在没有构建产物的仓库里按设计 skip）。
+指向临时树的生成物 `main.wxs` 再跑一次：**3 passed, 1 skipped**（loc 层 skip），
+`target/release/wix/x64/main.wxs:79` 的 `MajorUpgrade` 带 `DowngradeErrorMessage`
+与 `AllowSameVersionUpgrades`、不带 `AllowDowngrades`——三层门全绿。
+
+#### 5.10.4 机器状态（本轮结束时）
+
+**已恢复**，逐项核对：
+
+| | 本轮开始时 | 本轮结束时 |
+|---|---|---|
+| DexAtlas 的 MSI 产品 | 无（ARP 无条目） | **无**（`msiexec /x {B1C8BB84-…}` 卸载，退出码 0） |
+| `C:\Program Files\DexAtlas Studio\` | 不存在 | **不存在** |
+| ARP（HKLM 64/32 + HKCU） | 无 DexAtlas 条目 | **无 DexAtlas 条目** |
+| 进程 | 无 DexAtlas / 侧车 / 安装器进程 | **同样无** |
+| 重启 | — | **全程没有重启** |
+
+- 临时树 `.scratch/msi-verify/bumptree` **已删除**（`git worktree remove --force`）；
+  两个 MSI、四个 msiexec 日志、截图脚本留在 `.scratch/msi-verify/`（不入库）。
+- 仓库里只改了本文、验收报告与 `docs/assets/phase5/machine-13-01-*.png`；
+  `src/`、`tests/`、`desktop/` 一个字没动。
+
+#### 5.10.5 这一轮没验到的
+
+- **图形安装器 / passive 模式的降级界面**：全程 `/qn`，没走 WiX 的 UI——
+  拒绝发生在引擎层，UI 上长什么样没有实测。
+- **同版本重装**（`AllowSameVersionUpgrades` 那一行）：本轮没装第三个同版本包。
+- **`1638`（另一版本已安装）的路径**：本机是 1.2.1 装 1.2.0 触发的 `WIX_DOWNGRADE_DETECTED`，
+  别的触发路径没有覆盖。
+- **未提升会话**的降级：本轮全部在已提升会话里跑。
+- **签名**：MSI 与 exe 仍未签名（与 §4 第 4 条一致）。
 
 ---
 
