@@ -320,8 +320,16 @@ W2 合入 `9614cb0` 后做过一次只读端到端复测，逐条判据的结论
 > （`A newer version of DexAtlas Studio is already installed.`）由 tauri-bundler
 > 自带的 `default-locale-strings.xml` 提供。回归测试
 > `tests/test_msi_downgrade_refusal.py` 4 例，覆盖配置 → 模板 → 生成物三层，
-> 去掉配置即红（见下）。**真机复验（装 1.2.1 再装 1.2.0 看退出码与 ARP）尚未跑**——
-> 本轮只到构建产物层面；那条路径怎么跑写在[桌面打包文档](../desktop-packaging.md) §3.4。
+> 去掉配置即红（见下）。
+>
+> **2026-11-30 真机复验通过（第六轮）：** 按[桌面打包文档](../desktop-packaging.md)
+> §3.4 第二层跑完——同一棵临时树先后打出 1.2.0 与 1.2.1 两个 MSI（只差版本号），
+> 已提升会话里先静默装 1.2.1（退出码 **0**），再静默装 1.2.0：退出码 **1603**，
+> 日志里出现 `A newer version of DexAtlas Studio is already installed.`，
+> **ARP 仍是 1.2.1**（产品码没换）、安装目录的 exe **仍是 1.2.1**（sha256
+> `FB55C938…`，没被旧包覆盖）——与 §5.9.4 的静默降级正好相反。证据与对照表见
+> [真机补测报告](phase5-machine-verification.md) §5.10。**这一轮只做验证与记录，
+> 没有改产品代码、没有加测试。**
 
 **已关闭、留在这里供查的**：NSIS 卸载残留安装目录（2026-11-28，两层修复）；非 MSIX 容器下的启动（2026-11-27）；MCP 面是否暴露
 阶段工具（取舍已记在[公共契约文档](../architecture/public-contracts.md)，作者
