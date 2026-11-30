@@ -405,7 +405,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   B1–B5 现状核对（基于 `c3586d8`）。只准备、不发布：不打 tag、不改版本号、
   不调用模型 API。dry-run 预演记录见
   `docs/reports/v1.0.0-dry-run.md`（2026-11-16；tag、push 与 GitHub Release
-  均未执行）。
+  均未执行）。（两份预演记录已随 2026-11-21 的去平台化清理从树内移除——
+  它们引用的平台专属内容已不再适用；该次清理的清单见 git 历史 `27ff44f`，
+  当前状态见[状态页](docs/status.md)。）
 
 - **M6 层级 2 窄验证三轮报告（预算效率修复验证，仍未达窄验证判据）。** 新增
   `docs/benchmarks/m6-level2-narrow-verify3.md` 与

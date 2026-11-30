@@ -54,9 +54,10 @@ still yields a manifest, an index and a report that says which steps did not run
 > records are the [comparison report](docs/benchmarks/comparison.md) and the
 > [M4 end-to-end run record](docs/reports/m4-e2e-run.md).
 >
-> **Status: early development — v1.2.0 released; v1.0.0 was tagged 2026-11-17. Phase 3's
-> deliverables are released; M10 independent acceptance passed on 2026-11-20 and M6's
-> B1 acceptance line was closed on 2026-11-22 (M8 is delivered; macOS unverified).** The CLI,
+> **Status: early development — v1.2.1 released (Phase 4/5 close-out); v1.0.0 was tagged
+> 2026-11-17. Phase 3's deliverables are released; M10 independent acceptance passed on
+> 2026-11-20 and M6's B1 acceptance line was closed on 2026-11-22 (M8 is delivered;
+> macOS unverified).** The CLI,
 > analysis core and report pipeline shipped in `v0.1.0` and have been released in
 > every version since. The MCP server, the evidence-first agent and the web
 > workbench's M4 screens — the project dashboard, upload and analysis progress,
@@ -197,6 +198,7 @@ DexAtlas is built around fixing that:
 | **4** | `v1.0.2` | Portfolio Closure | M11–M15: documentation claims realigned with the code, the Workbench UI and accessibility work, dependencies hardened, and a fresh measurement of the tagged tree |
 | **4 Q2** | `v1.1.0` | Desktop Application | The original Tauri + React desktop app (DexAtlas Studio), authorized after M15 closed and scoped by the [Q2 supplement](docs/roadmap/phase4-q2-supplement.md) |
 | **5** | `v1.2.0` (tag 2026-11-27) | Desktop Self-Containment & Stage Observability | The Tauri sidecar that spawns the real backend, the stage-level progress contract the pipeline records, C12 outreach material and the post-release checklist — engineering delivered and accepted 2026-11-26 |
+| **5 close-out** | `v1.2.1` (tag 2026-11-30) | Phase 4/5 Close-Out | NSIS uninstall no longer leaves the install directory behind, the upload screen reports a failed analysis as failed, the MSI refuses to downgrade, and the outward materials' numbers became generated with a CI gate |
 
 Full detail, exit checklists and the review protocol: **[docs/roadmap/ROADMAP.md](docs/roadmap/ROADMAP.md)**.
 

@@ -127,6 +127,10 @@ uv run --no-sync pytest -q
   uv run --no-sync pytest --collect-only -q -m "slow"         # → <!--fig:tests.collect.slow-->149/1972 tests collected (1823 deselected)<!--/fig-->
   ```
 
+* **一方代码覆盖率** —— 当前这棵树上应当是 **<!--fig:coverage.pct-->93.4%<!--/fig-->**（<!--fig:coverage.covered-->7513<!--/fig--> / <!--fig:coverage.total-->8047<!--/fig--> 行），同样是标记的值、由测量脚本写入，不在这里重复第三遍——
+  重复即手抄，手抄即漂移（§1 表第 1 行的「测试数与覆盖率」指的就是执行报告里
+  那两处标记）。
+
 * **passed 的数量** —— 应当等于收集数减去 skip 数，即**没有 failed、没有 error**。
 * **skipped 的数量** —— **这一栏要能说清每一个 skip 的原因。skip 不是通过。**
 * **xfailed 的数量** —— 报告里 `fig:suite.xfailed` 记的那个数。xfail 是「已知失败、

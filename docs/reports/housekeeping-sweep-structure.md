@@ -153,3 +153,20 @@ zip/html/json/md 附件被 `docs/analysis-provenance.md`、`docs/outreach/*`、`
 - 19 张孤儿截图删除前，phase5 验收材料是否还需要回溯（本报告只读，未替父会话做这个判断）。
 - `claude/competent-mclaren-03203b` 分支 ref 的去留（ahead 1 的 `d5829b4` 已被 main 内容取代，但 ref 仍在；删 ref 前应确认无其他会话引用）。
 - `.claude/worktrees/adoring-poincare-51f256` 消失是兄弟会话所为，本报告只记录其存在过。
+
+---
+
+## 处置记录（父会话，2026-12-01）
+
+作者裁决「A + C 全执行」后：
+
+- **19 张孤儿截图已删除**（`git rm`，上表 #5–#23）：删前对 19 个文件名逐一同名 grep
+  docs/、src/、scripts/、desktop/ 复验零引用（排除本清单自身）后执行。保留
+  `machine-11-10-first-launch-home.png`（报告 :1465 点名）。
+- **2 个孤儿工作树目录已物理删除**（competent-mclaren-03203b、modest-feistel-bb172c：
+  删前确认未注册、0 dirty、`diff main` 空、HEAD=main 顶端），残留分支 ref 一并删除。
+- **`.scratch-local/` 空目录已删除**（未跟踪、未被 ignore、0 字节）。
+- 记录性文件过期陈述（A 类 11 条）由父会话在另一提交中修正：status.md 锚 v1.2.1、
+  开放项改两项、README 两页状态行与发布表、HANDOVER 开头加注、public-contracts
+  括注 1.2.1、freeze.md 阶段状态、补 `docs/releases/v1.2.1.md`、v1.1.0 提交数
+  回填 44、how-to-verify 两页补 coverage.pct 标记、CHANGELOG v1.0.0 段加断链旁注。

@@ -81,7 +81,7 @@ ci.yml 中出现的脚本名恰为以上 13 个（无多无少）。
 "The result is the same tree ``scripts/install-backends.sh`` produces … one is
 for a CI runner with a fast link, the other for a laptop on a slow one"——
 它用并行 range 请求绕开慢网。`fetch-jadx.py` 的引用方只剩
-`docs/HANDOVER.md:73`（手动命令）、`platform-gate-inventory.md`、
+`docs/HANDOVER.md:76`（手动命令）、`platform-gate-inventory.md`、
 `local-vs-ci-gates.md:131`。
 
 **建议**：二选一。要么把 range-request 逻辑并入 `install-backends.sh`
@@ -109,7 +109,7 @@ commit、个别措辞（192 vs 198 行）。两个各写一份「明确不完整
 其 `REPORT_PATH` 指向 `docs/benchmarks/m6-level2-narrow-verify.md`，
 该文件**不存在**（`git log` 为空；目录里只有 `-incomplete.md` 审计版）。
 原因写在 `how-to-verify.md:383`：trace 不足 54 条时脚本拒绝写完整报告——
-这正是审计脚本存在的理由。脚本本身仍被 `how-to-verify.md:396` 的错误行为
+这正是审计脚本存在的理由。脚本本身仍被 `how-to-verify.md:399` 的错误行为
 表和 `pyproject.toml` 引用。
 
 **建议**：保留（拒绝写不完整报告是刻意的纪律），但在脚本头部注明
@@ -204,3 +204,15 @@ and every difference carries a reason`，exit 0。人工逐项核对：
 | **裁决：重复** | fetch-jadx.py vs install-backends.sh（§3.1）；glm vs deepseek 报告脚本（§3.2）；narrow audit 对（§3.3） |
 | **裁决：删除候选** | create-milestone-issues.sh（§3.5） |
 | 无需处置 | never-mentioned.py（测试 fixture 假名，§4）；platform-gates.json 登记（§5）；孤儿测试（§4：无） |
+
+---
+
+## 处置记录（父会话，2026-12-01）
+
+作者裁决「A + C 全执行」：本清单五条裁决项（§3.1–§3.5）**全部留档未动**——
+作者选择只做 A（记录性文件改文）与 C（孤儿截图删除），scripts 的合并/删除
+留待以后。清单本身继续作为裁决依据。
+
+另：本清单正文引用的两处行号（HANDOVER.md 的 fetch-jadx 手动命令行、
+how-to-verify.md 的错误行为表行）因父会话改文各下移 3 行，正文已同步改为
+新行号（引用检查门禁要求）。

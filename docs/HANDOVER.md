@@ -8,8 +8,11 @@ Everything here is derivable from the repository. This document only says
 **where to look**, so that nobody has to read the whole tree to find out
 what state it is in.
 
-The state itself is the tag **`v1.0.0`** (2026-11-17), which is the latest
-release; `main` may be ahead of it.
+The state itself is the tag **`v1.0.0`** (2026-11-17), which was the latest
+release when this document was written; `main` has since shipped five more
+releases (v1.0.1, v1.0.2, v1.1.0, v1.2.0, v1.2.1). **The current state is
+`docs/status.md`** — everything below is historical narrative anchored at
+v1.0.0 and is not updated release by release.
 
 ---
 
