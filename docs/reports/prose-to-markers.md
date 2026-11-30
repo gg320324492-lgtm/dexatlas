@@ -119,7 +119,7 @@
 ### 2.2 `docs/portfolio.md`
 
 「Quality gates」那一行 ✅：「N tests at M% coverage on the first-party code」 ✅ →
-「<!--fig:tests.total-->1972<!--/fig--> tests at <!--fig:coverage.pct-->93.3%<!--/fig--> coverage on the first-party code」 ✅
+「<!--fig:tests.total-->1972<!--/fig--> tests at <!--fig:coverage.pct-->93.4%<!--/fig--> coverage on the first-party code」 ✅
 
 ### 2.3 `docs/status.md`
 

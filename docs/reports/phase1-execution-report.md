@@ -74,7 +74,7 @@ Phase 2 的任务清单应在你的评审结论之后再写，而不是照搬原
 | 指标 | 数值 | 计划书目标 |
 |------|------|-----------|
 | 测试数 | <!--fig:tests.total-->1972<!--/fig-->（<!--fig:tests.fast-->1823<!--/fig--> 快 + <!--fig:tests.slow-->149<!--/fig--> 集成） | — |
-| 一方代码覆盖率 | **<!--fig:coverage.pct-->93.3%<!--/fig-->**（<!--fig:coverage.covered-->7510<!--/fig-->/<!--fig:coverage.total-->8047<!--/fig--> 行） | ≥80% |
+| 一方代码覆盖率 | **<!--fig:coverage.pct-->93.4%<!--/fig-->**（<!--fig:coverage.covered-->7513<!--/fig-->/<!--fig:coverage.total-->8047<!--/fig--> 行） | ≥80% |
 | mypy | strict 通过 | strict |
 | ruff | 通过 | 通过 |
 | CI | 6 job 全绿（3.12 / 3.13 / 部分后端 / Docker / 依赖审计 / lint） | 全绿 |
@@ -131,7 +131,7 @@ Apktool / Androguard、拉取两个第三方集成样本、装上 demo extra，�
 
 ## 2. 测试是怎么设计的
 
-这部分值得你重点审核，因为它决定了 <!--fig:coverage.pct-->93.3%<!--/fig--> 这个数字意味着什么。
+这部分值得你重点审核，因为它决定了 <!--fig:coverage.pct-->93.4%<!--/fig--> 这个数字意味着什么。
 
 ### 2.1 分层策略
 
@@ -903,8 +903,8 @@ uv run python scripts/refresh-report-figures.py
 ```bash
 uv run pytest          # 收集 <!--fig:tests.total-->1972<!--/fig--> 个：<!--fig:tests.fast-->1823<!--/fig--> 快 + <!--fig:tests.slow-->149<!--/fig--> 集成
 uv run pytest --cov=dexatlas --cov-report=term
-                      # 一方代码覆盖率 <!--fig:coverage.pct-->93.3%<!--/fig-->（<!--fig:coverage.covered-->7510<!--/fig-->/<!--fig:coverage.total-->8047<!--/fig--> 行）
-                      # 完整环境下的结果：<!--fig:suite.passed-->1970<!--/fig--> passed + <!--fig:suite.xfailed-->0<!--/fig--> xfailed，<!--fig:suite.skipped-->2<!--/fig--> skipped
+                      # 一方代码覆盖率 <!--fig:coverage.pct-->93.4%<!--/fig-->（<!--fig:coverage.covered-->7513<!--/fig-->/<!--fig:coverage.total-->8047<!--/fig--> 行）
+                      # 完整环境下的结果：<!--fig:suite.passed-->1968<!--/fig--> passed + <!--fig:suite.xfailed-->0<!--/fig--> xfailed，<!--fig:suite.skipped-->2<!--/fig--> skipped
 ```
 
 各历史版本（这些数字描述的是**那些 tag 当时的套件规模**，由脚本对每个 tag
@@ -1054,7 +1054,7 @@ Python 文件、`tests/` 下的全部 Python 文件、`pyproject.toml`、
       "agent/tool_executor.py": [368, 35],
       "api/__init__.py": [3, 0],
       "api/app.py": [320, 21],
-      "api/uploads.py": [197, 18],
+      "api/uploads.py": [197, 15],
       "cli/__init__.py": [3, 0],
       "cli/console.py": [34, 6],
       "cli/main.py": [390, 17],
@@ -1107,7 +1107,7 @@ Python 文件、`tests/` 下的全部 Python 文件、`pyproject.toml`、
       "workbench/app.py": [226, 6],
       "workbench/benchmarks.py": [68, 2]
     },
-    "missing": 537,
+    "missing": 534,
     "statements": 8047
   },
   "history": {
@@ -1125,10 +1125,10 @@ Python 文件、`tests/` 下的全部 Python 文件、`pyproject.toml`、
     }
   },
   "schema": 4,
-  "source_fingerprint": "sha256:549b5cdbf83cd9f42174a06f2124f333fb373c81ed2bba6af107ba99bc64168c",
+  "source_fingerprint": "sha256:83d7c438810cc38c3ff21d8cdfdd9776b7987232707e960192e6448b57783ed3",
   "suite": {
-    "failed": 0,
-    "passed": 1970,
+    "failed": 2,
+    "passed": 1968,
     "skipped": 2,
     "skipped_tests": [
       "tests.test_backend_timeout::test_a_posix_launcher_that_spawns_work_is_stopped_with_its_work",

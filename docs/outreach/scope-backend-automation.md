@@ -22,7 +22,7 @@ typing and documentation as part of the deliverable, not an afterthought.
 Demonstrated by: **DexAtlas** (open source) — an Android APK analysis platform
 with a FastAPI REST API, a CLI, a SQLite evidence store, three integrated
 third-party engines, <!--fig:tests.total.grouped-->1,972<!--/fig--> tests at
-<!--fig:coverage.pct-->93.3%<!--/fig--> coverage, strict mypy typing, and
+<!--fig:coverage.pct-->93.4%<!--/fig--> coverage, strict mypy typing, and
 CI across Python 3.12/3.13 and multiple engine configurations.
 
 ## Inputs (what I need from you)

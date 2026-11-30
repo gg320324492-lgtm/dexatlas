@@ -5,7 +5,17 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.2.1] — 2026-11-30
+
+### Added
+
+- **外发材料（求职信、项目简介、发布评审、后端自动化范围）的测试数与覆盖率
+  接进「数字是生成的」机制。** `docs/outreach/` 四份材料此前手抄数字，每次
+  测量都会漂（实测漂过四次）。现在由 `<!--fig:-->` 标记承载、`refresh-report-figures.py`
+  写入，`scripts/export-outreach.py` 把标记渲染成发送用的纯文本（`--check`
+  进 CI）。顺带修掉两个门禁盲点：badge 容差 0.5 会把 93.3 与 93.4 判为一致、
+  百分比解析会把两个不同数字都读成「没有数」。取舍记录在
+  [外发材料数字机制报告](docs/reports/outreach-figures.md)。
 
 ### Fixed
 
@@ -20,6 +30,35 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   的收紧**，已在[公共契约文档](docs/architecture/public-contracts.md)里写明；
   字段只会更准，原先会点名的一批里只有「探测失败」那一类不再被点名。
   回归测试 2 例（去掉修复即红）。
+- **NSIS 用过一次之后，卸载不再把安装目录留在磁盘上。** 安装形态下侧车没有
+  自己的 cwd、继承快捷方式的 `WorkingDirectory`（就是安装目录），相对路径的
+  工作区 `.dexatlas` 建在安装目录里，而卸载器最后一句 `RMDir` 只删空目录。
+  根因修复：侧车的 cwd 与 `DEXATLAS_WORKSPACE` 显式指到
+  `%LOCALAPPDATA%\<bundle id>\workspace`；卸载钩子加兜底（确认本应用目录且
+  非升级时 `RMDir /r`，两道守卫各挡一件事）。真机复验：首装 → 启动一次 →
+  静默卸载，安装目录整个消失、`%APPDATA%` 的 `backend.json` 逐字节保留。
+  回归测试 7 例（去掉修复即红）。
+- **工作台网页版上传屏不再把失败的分析说成「analysis finished」。** 轮询的
+  终态判定此前把 `completed` 与 `failed` 一并送进成功分支，绿 ✓ 显示
+  「analysis finished: <name>」。现在 `failed` 走失败分支，message 取
+  `completeness.errors`（后端逐工具记录的真实失败原因，空时仍报 failed
+  不说 finished）。终态判定提为纯函数 `uploadStatus.ts` 的 `terminalPhase`，
+  vitest 回归测试 5 例（去掉修复即红）。
+- **MSI 不再静默降级。** 真机实测：1.2.1 已装的机器上再装 1.2.0，退出码 0、
+  无任何报错，应用被退回旧版——原因是 Tauri 的 `bundle.windows.allowDowngrades`
+  默认为 true、项目此前没显式设置。现在显式写 `false`，降级安装被拒绝
+  （退出码 1603、日志带「A newer version of DexAtlas Studio is already
+  installed.」、ARP 与 exe 保持新版）；同版本重装仍允许。回归测试覆盖
+  配置 → 模板 → 生成物三层；真机复验证据在
+  [真机补测报告](docs/reports/phase5-machine-verification.md) §5.10。
+
+### Changed
+
+- **workbench web 的单元测试进了 CI。** `src/dexatlas/workbench/web` 是第二个
+  独立 npm 工程，此前全仓没有任何 CI 门跑它的测试——上传屏 failed 态映射的
+  回归测试只在本地跑过。现在 desktop job 新增两个步骤（install + vitest，
+  npm cache 扩为两个 lock 文件）。新回归测试 `test_workbench_web_ci_gate.py`
+  钉住接线：删掉那两个步骤即红。
 
 ## [1.2.0] — 2026-11-27
 

@@ -6,17 +6,17 @@
     "contract.checks.mcp": "6",
     "contract.checks.rest": "31",
     "contract.checks.total": "55",
-    "coverage.covered": "7510",
-    "coverage.pct": "93.3%",
+    "coverage.covered": "7513",
+    "coverage.pct": "93.4%",
     "coverage.total": "8047",
     "license": "Apache-2.0",
     "mcp.tools": "11",
-    "suite.failed": "0",
-    "suite.passed": "1970",
+    "suite.failed": "2",
+    "suite.passed": "1968",
     "tests.fast": "1823",
     "tests.slow": "149",
     "tests.total": "1972",
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "origins": {
     "contract.checks.cli": "scripts/verify-public-contracts.py (check() call sites in cli_checks)",
@@ -37,8 +37,8 @@
   },
   "suite": {
     "deselected": "",
-    "failed": "0",
-    "passed": "1970",
+    "failed": "2",
+    "passed": "1968",
     "skipped": "2",
     "xfailed": "0",
     "xpassed": "0"
@@ -48,15 +48,15 @@
       "headline": "From APK to Evidence",
       "positioning": "An open-source, evidence-first Android reverse engineering and mobile application analysis platform.",
       "image": ".github/social-preview.png",
-      "sha256": "194091682a4915a7319ccb7aec8ac14d2cb96e0aa7881d809f2125939b242568",
-      "bytes": 55336
+      "sha256": "72f7102fc0c262f6b4b7ce6e45c852116ac7f709b14fc51c5fdce715a01519ba",
+      "bytes": 55751
     },
     "zh-CN": {
       "headline": "从 APK 到可核查的证据",
       "positioning": "开源、证据优先的 Android 逆向工程与移动应用分析平台。",
       "image": ".github/social-preview.zh-CN.png",
-      "sha256": "fb362d11cb401eab8f7f8b8bcb626339652b79184f8baa2781f411e2e3b92f94",
-      "bytes": 73148
+      "sha256": "b39bc8cabc84bb0ff34e7adf6217d58a5cf294dc486d14b8690b169275291a3d",
+      "bytes": 73562
     }
   }
 }

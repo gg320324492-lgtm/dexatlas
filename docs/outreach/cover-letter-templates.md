@@ -77,7 +77,7 @@ environment you designate; secrets never go into code or repositories.
 analysis platform I built end to end — a FastAPI REST API and CLI over a
 SQLite evidence store, three integrated analysis engines with per-engine
 failure reporting, <!--fig:tests.total.grouped-->1,972<!--/fig--> automated tests at
-<!--fig:coverage.pct-->93.3%<!--/fig--> coverage, and CI across
+<!--fig:coverage.pct-->93.4%<!--/fig--> coverage, and CI across
 Python 3.12/3.13. It is the same engineering style I would bring to your
 task: {{one sentence tying it to the job, e.g. "ingest messy binary input,
 normalize it, and produce structured, auditable output"}}.

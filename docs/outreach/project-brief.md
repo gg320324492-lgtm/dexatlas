@@ -48,7 +48,7 @@ crash: an APK that defeats the decompiler still yields a manifest, an index
 and a report that says which steps did not run.
 
 - <!--fig:tests.total.grouped-->1,972<!--/fig--> automated tests,
-  <!--fig:coverage.pct-->93.3%<!--/fig--> coverage, mypy strict, ruff, and a CI
+  <!--fig:coverage.pct-->93.4%<!--/fig--> coverage, mypy strict, ruff, and a CI
   pipeline across Python 3.12/3.13 and multiple backend configurations.
 - Full documentation with three complete case studies on first-party sample
   APKs that anyone can reproduce from the repository.
@@ -108,7 +108,7 @@ captured as values and surfaced in the report instead of aborting the run.
 - The agent is a bounded single-loop assistant over a completed analysis; it
   is not a general autonomous vulnerability finder, and its default budget
   and known open issues are documented.
-- The current release is `v1.2.0` (tagged 2026-11-27); the public contract
+- The current release is `v1.2.1` (tagged 2026-11-30); the public contract
   covers the documented CLI/API/MCP surfaces.
 
 ## Links
