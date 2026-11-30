@@ -167,7 +167,7 @@ assert sync_steps == 12, f"{sync_steps} steps install dependencies"
 | `lint` | 是 | 是 | ruff / ruff format / mypy / vulture / 版本声明 |
 | `test` | 是 | 是 | 全套 pytest + fixture + 后端 |
 | `test-partial-backends` | 是 | 是 | 同一套，`DEXATLAS_JADX_PATH` 清空（**少跑的那些是 JADX 依赖的，不是失败**） |
-| `desktop` | 否（npm，不是 uv） | 不适用 | 桌面前端的 vitest 单测 + `tsc --noEmit`（`npm run test` / `npm run build`） |
+| `desktop` | 否（npm，不是 uv） | 不适用 | 桌面前端的 vitest 单测 + `tsc --noEmit`（`npm run test` / `npm run build`），以及 workbench web 前端的 vitest 单测（`src/dexatlas/workbench/web`，自己的 lock 文件与 vitest 配置；R-5 上传屏 failed 态映射的回归测试此前只在本机跑过） |
 | `desktop-rust` | 否（cargo，不是 uv） | 是 | 桌面端 Rust 侧的单元测试（`cargo test --lib`）。**只跑在 Windows 上**：被测代码是 Windows 的作业对象，别处编译不出来——在别的平台上跑等于什么都没测 |
 | `m3-comparison` | 是 | 是 | 基准比对 |
 | `docker` | 否 | 不适用 | 镜像构建与实跑 |

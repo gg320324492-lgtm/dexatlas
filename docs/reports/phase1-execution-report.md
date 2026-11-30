@@ -271,6 +271,7 @@ Apktool / Androguard、拉取两个第三方集成样本、装上 demo extra，�
 | `test_release_numbers.py` | 对外文本同源比对：四份对外文本与执行报告的数逐个比上；已发布的那份正文对 v1.0.0 tag 树里的报告比，不拿新数去比旧正文 |
 | `test_docker_image_samples.py` | Docker 镜像带样本：Dockerfile 里 COPY 的位置（在最后一次 uv sync 之后）与 CI 那条镜像内实跑命令（相对路径 + 核计数） |
 | `test_platform_gate_inventory.py` | 本地门禁与 CI 门禁的差异核对：每个 CI job、每个平台相关的测试、每处平台敏感的行都要在清单里写明差异是否合法；新增一个正确的 CI job 不需要改任何数字（C15 新增） |
+| `test_workbench_web_ci_gate.py` | workbench web 前端的测试真的由 CI 跑：desktop job 里那两个 `src/dexatlas/workbench/web` 步骤（install + vitest）、npm cache 的两个 lock 文件、vitest include 模式能找到真实测试文件——删掉那两步它就红（Phase 5 收尾新增） |
 | `test_unguarded_numbers.py` | 没人守的手写测量数：门禁把真值从树上算出来，与文档里那句话里的数比；红→绿可复现，清单烂了会被说出来 |
 | `test_run_render.py` | C8「渲染某一次运行」：`dexatlas runs` 列出/回看运行记录、`dexatlas render` 把已发布运行的报告、证据包与 run 记录落成目录；输出结构、退出码（未知 run/项目→2、无运行→1）、未发布或已被替换的 run 拒绝渲染、渲染只读工作区（C8 新增） |
 | `test_desktop_keyboard_accessibility.py` | 桌面外壳的键盘契约：skip-link 是第一跳且聚焦时显形、它的落点（main）必须画出焦点环、浮层焦点陷阱两端环绕、Esc 关闭且焦点回到触发元素、**不可用的按钮不夺走焦点**（`aria-disabled` 而不是原生 `disabled`）（Q2 走查 P4 新增，Phase 5 收尾补焦点一条） |
@@ -1138,7 +1139,9 @@ Python 文件、`tests/` 下的全部 Python 文件、`pyproject.toml`、
     "xpassed": 0
   },
   "table": {
-    "missing_rows": [],
+    "missing_rows": [
+      "test_workbench_web_ci_gate.py"
+    ],
     "stale_rows": []
   },
   "tests": {

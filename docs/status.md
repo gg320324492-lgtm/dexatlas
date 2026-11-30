@@ -70,7 +70,7 @@
 | Every gate is run by something | 跑 `scripts/check-gate-coverage.py`：**每一条门禁都得有东西跑它**，不能只写在文档里 |
 | Social preview card | 仓库首页那张卡片上的数要与报告里的数一致——图片没法被人 diff，所以这一步由机器做 |
 | The outward texts agree on the release numbers | 对外文本里手抄的发布数字要与执行报告一致（`scripts/check-release-numbers.py`） |
-| Desktop unit tests | 桌面前端的单元测试（`npm run test`，vitest）：阶段映射、locator 落点分类、侧车端口解析——桌面端此前零测试，这些回归只有真单测能守 |
+| Desktop unit tests | 桌面前端的单元测试（`npm run test`，vitest）：阶段映射、locator 落点分类、侧车端口解析——桌面端此前零测试，这些回归只有真单测能守；同 job 还跑 workbench web 前端的单测（`src/dexatlas/workbench/web`，R-5 上传屏 failed 态映射的回归测试自此有 CI 门） |
 | Desktop Rust unit tests | 桌面端 Rust 侧的单元测试（`cargo test --lib`，**只在 Windows 上跑**）：作业对象兜底、侧车生命周期——被测代码（Job Object）只存在于 Windows，别处跑等于什么都没测 |
 | The report's figures describe the tagged tree | **只在推 tag 时跑**：用 `refresh-report-figures.py --check` 重测一遍并比对，报告里的数字必须描述被 tag 的那棵树 |
 
